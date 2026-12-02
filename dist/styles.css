@@ -128,10 +128,10 @@ a:focus-visible {
   height: 2.75rem;
   align-items: center;
   justify-content: center;
-  border: 1px solid #595959;
-  border-radius: 0.5rem;
   text-decoration: none;
 }
 
-.contact-links a:hover,
-.contact-links a:focus-visible { background: #222; }
+.contact-links a:hover svg,
+.contact-links a:focus-visible svg {
+  filter: drop-shadow(0 0 0.4rem #b1e6bb);
+}
