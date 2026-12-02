@@ -68,6 +68,7 @@ a:focus-visible {
 }
 
 .tree {
+  display: block;
   position: relative;
   width: min(calc(100% - var(--left-gutter) - var(--right-gutter)), 55rem, max(14rem, calc(100svh - 9.5rem)));
   aspect-ratio: 1;
@@ -123,9 +124,10 @@ a:focus-visible {
 
 .contact-links a {
   display: inline-flex;
-  min-height: 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
   align-items: center;
-  padding: 0.5rem 1rem;
+  justify-content: center;
   border: 1px solid #595959;
   border-radius: 0.5rem;
   text-decoration: none;
