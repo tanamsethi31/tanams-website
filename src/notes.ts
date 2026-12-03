@@ -27,8 +27,8 @@ for (const { slug, title, body } of notes) {
   const folder = new URL(`${slug}/`, output);
   const heading = escapeHtml(title);
   const page = template
-    .replace('<title>Archives. |', () => `<title>${heading} |`)
-    .replace('<h1>Archives.</h1>', () => `<h1>${heading}</h1>`)
+    .replace('<title>Journal |', () => `<title>${heading} |`)
+    .replace('<h1>Journal</h1>', () => `<h1>${heading}</h1>`)
     .replace('aria-current="page"', '')
     .replace('href="/notes/" >', 'href="/notes/">')
     .replace('      <!-- notes -->\n', () => body ? `      <p>${escapeHtml(body)}</p>\n` : '');
