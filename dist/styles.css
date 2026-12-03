@@ -153,6 +153,12 @@ a:focus-visible {
 }
 
 @media (max-width: 36rem) {
+  .site-header:has(> h1) {
+    padding-top: calc(1.75rem + env(safe-area-inset-top));
+  }
+
+  .site-footer { text-align: center; }
+
   .site-header nav {
     width: 100%;
     margin-inline-start: 0;
