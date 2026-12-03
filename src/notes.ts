@@ -45,7 +45,7 @@ function writePage(slug: string, title: string, content: string): void {
   const page = template
     .replace('<title>Journal |', () => `<title>${slug ? heading : 'Journal'} |`)
     .replace('<h1>My Writings.</h1>', () => `<h1>${heading}</h1>`)
-    .replace('      <!-- notes -->', () => content.split('\n').map(line => '  ' + line).join('\n'));
+    .replace('          <!-- notes -->', () => content.split('\n').map(line => '    ' + line).join('\n'));
   mkdirSync(folder, { recursive: true });
   writeFileSync(new URL('index.html', folder), page);
 }
