@@ -1,6 +1,9 @@
 * { box-sizing: border-box; }
 
-html { color-scheme: dark; }
+html {
+  color-scheme: dark;
+  scrollbar-gutter: stable both-edges;
+}
 
 body {
   --gutter: clamp(1.25rem, 5vw, 3.875rem);
@@ -101,7 +104,8 @@ a:focus-visible {
   flex: 1;
   width: min(100%, 52rem);
   margin-inline: auto;
-  padding: clamp(2.5rem, 9vw, 6rem) var(--gutter) 3rem;
+  padding-block: clamp(2.5rem, 9vw, 6rem) 3rem;
+  padding-inline: var(--left-gutter) var(--right-gutter);
 }
 
 .content h1 {
@@ -125,6 +129,8 @@ a:focus-visible {
   font-size: 0.875rem;
   text-align: right;
 }
+
+.site-clock time { font-variant-numeric: tabular-nums; }
 
 .content a {
   color: inherit;
@@ -154,7 +160,7 @@ a:focus-visible {
 
 @media (max-width: 36rem) {
   .site-header:has(> h1) {
-    padding-top: calc(1.75rem + env(safe-area-inset-top));
+    padding-top: calc(2.75rem + env(safe-area-inset-top));
   }
 
   .site-footer { text-align: center; }
@@ -174,7 +180,7 @@ a:focus-visible {
   }
 
   .content {
-    padding: 1.75rem var(--right-gutter) 2.5rem var(--left-gutter);
+    padding-block: 1.75rem 2.5rem;
   }
 
   .content h1 { margin-bottom: 1.125rem; }
