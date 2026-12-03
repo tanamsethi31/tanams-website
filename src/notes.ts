@@ -7,7 +7,7 @@ interface Note {
 }
 
 const notes: Note[] = [
-  { slug: 'like-a-tree-we-grow', title: 'Like a Tree We Grow', body: '' },
+  { slug: 'like-a-tree-we-grow', title: 'Like a Tree We Grow', body: 'Work in progress' },
 ];
 
 function escapeHtml(text: string): string {
@@ -28,7 +28,7 @@ for (const { slug, title, body } of notes) {
   const heading = escapeHtml(title);
   const page = template
     .replace('<title>Journal |', () => `<title>${heading} |`)
-    .replace('<h1>Journal</h1>', () => `<h1>${heading}</h1>`)
+    .replace('<h1>My Writings.</h1>', () => `<h1>${heading}</h1>`)
     .replace('aria-current="page"', '')
     .replace('href="/notes/" >', 'href="/notes/">')
     .replace('      <!-- notes -->\n', () => body ? `      <p>${escapeHtml(body)}</p>\n` : '');
