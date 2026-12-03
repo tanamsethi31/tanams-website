@@ -207,3 +207,31 @@ a:focus-visible {
 
   .contact-links { margin-inline-start: -0.75rem; }
 }
+
+.journal-phase {
+  padding-block: 0.875rem 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+.journal-phase h2 { margin: 0 0 0.75rem; }
+
+.journal-posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.journal-posts a { display: block; }
+
+.journal-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.journal-muted { color: #bfbfbf; }
