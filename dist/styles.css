@@ -313,3 +313,14 @@ body:has(.home),
     margin: 0;
   }
 }
+
+.contact-banner {
+  display: block;
+  flex: none;
+  width: 100vw;
+  height: auto;
+  max-height: 34dvh;
+  align-self: center;
+  object-fit: cover;
+  border-radius: 0;
+}
