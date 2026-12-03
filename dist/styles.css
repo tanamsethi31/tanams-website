@@ -138,8 +138,6 @@ a:focus-visible {
   text-align: right;
 }
 
-.site-clock time { font-variant-numeric: tabular-nums; }
-
 .content a {
   color: inherit;
   text-underline-offset: 0.25em;
