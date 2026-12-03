@@ -24,8 +24,8 @@ const phases: Phase[] = [
       photo: {
         file: 'like-a-tree-we-grow.jpg',
         alt: 'A wide green tree in an open field at sunset',
-        width: 1920,
-        height: 1080,
+        width: 1200,
+        height: 675,
       },
     }],
   },
@@ -45,7 +45,7 @@ function writePage(slug: string, title: string, content: string): void {
   const page = template
     .replace('<title>Journal |', () => `<title>${slug ? heading : 'Journal'} |`)
     .replace('<h1>My Writings.</h1>', () => `<h1>${heading}</h1>`)
-    .replace('      <!-- notes -->', () => content);
+    .replace('      <!-- notes -->', () => content.split('\n').map(line => '  ' + line).join('\n'));
   mkdirSync(folder, { recursive: true });
   writeFileSync(new URL('index.html', folder), page);
 }
