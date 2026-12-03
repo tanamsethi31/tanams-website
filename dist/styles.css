@@ -259,3 +259,57 @@ a:focus-visible {
     margin: 0;
   }
 }
+
+.journal-phase h2 {
+  color: #b6c7b9;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.journal-posts a { text-decoration: none; }
+.journal-posts a:hover span { text-decoration: underline; }
+
+.about-page {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.about-page > :is(.site-header, .site-footer) { flex-shrink: 0; }
+
+.about-page .content {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.about-page .page-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-inline-end: 0.75rem;
+}
+
+.about-page .page-body:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: -1px;
+}
+
+@media (min-width: 48rem) {
+  .about-page .page-body { align-self: stretch; }
+  .about-page .page-layout > h1 { position: static; }
+}
+
+@media (width < 48rem) {
+  .contact-page .content {
+    display: grid;
+    align-content: end;
+  }
+
+  .about-page .page-layout {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}

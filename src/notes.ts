@@ -63,13 +63,26 @@ function postCards(notes: Note[]): string {
         </ul>`;
 }
 
-writePage('', 'My Writings.', phases.map(phase => `      <section class="journal-phase">
-        <h2><a href="/notes/${phase.slug}/">${phase.title}</a></h2>
+writePage('', 'My Writings.', phases.map(phase => `      <section class="journal-phase" id="${phase.slug}">
+        <h2>${phase.title}</h2>
         ${postCards(phase.notes)}
       </section>`).join('\n'));
 
 for (const phase of phases) {
-  writePage(phase.slug, phase.title, `      ${postCards(phase.notes)}`);
+  // Keep old phase links pointing to their categories on the Journal.
+  const legacyFolder = new URL(`${phase.slug}/`, output);
+  mkdirSync(legacyFolder, { recursive: true });
+  const category = `/notes/#${phase.slug}`;
+  writeFileSync(new URL('index.html', legacyFolder), `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url=${category}">
+  <title>${phase.title} | Journal</title>
+</head>
+<body><a href="${category}">Open ${phase.title} in Journal</a></body>
+</html>
+`);
   for (const note of phase.notes) {
     const photo = photoMarkup(note);
     writePage(note.slug, note.title, [
