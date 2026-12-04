@@ -324,3 +324,5 @@ body:has(.home),
   object-fit: cover;
   border-radius: 0;
 }
+
+.content .about-signoff-email { color: rgb(244 244 244 / 65%); }
