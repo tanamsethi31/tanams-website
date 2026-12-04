@@ -51,7 +51,7 @@ function escapeHtml(text: string): string {
 }
 
 const template = readFileSync(new URL('./notes.html', import.meta.url), 'utf8');
-const output = new URL('../dist/notes/', import.meta.url);
+const output = new URL('../dist/journal/', import.meta.url);
 
 function writePage(slug: string, title: string, content: string): void {
   const folder = new URL(slug ? `${slug}/` : './', output);
@@ -74,7 +74,7 @@ function photoMarkup(note: Note, decorative = false): string {
 function postCards(notes: Note[]): string {
   if (!notes.length) return '<p class="journal-muted">No entries yet.</p>';
   return `<ul class="journal-posts">
-          ${notes.map(note => `<li><a href="/notes/${note.slug}/">${photoMarkup(note, true)}<span>${escapeHtml(note.title)}</span></a></li>`).join('\n          ')}
+          ${notes.map(note => `<li><a href="/journal/${note.slug}/">${photoMarkup(note, true)}<span>${escapeHtml(note.title)}</span></a></li>`).join('\n          ')}
         </ul>`;
 }
 
@@ -83,22 +83,27 @@ writePage('', 'My Writings.', phases.map(phase => `      <section class="journal
         ${postCards(phase.notes)}
       </section>`).join('\n'));
 
-for (const phase of phases) {
-  // Keep old phase links pointing to their categories on the Journal.
-  const legacyFolder = new URL(`${phase.slug}/`, output);
-  mkdirSync(legacyFolder, { recursive: true });
-  const category = `/notes/#${phase.slug}`;
-  writeFileSync(new URL('index.html', legacyFolder), `<!doctype html>
+function redirectOldPage(slug: string, target: string): void {
+  const folder = new URL(slug ? `${slug}/` : './', new URL('../dist/notes/', import.meta.url));
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(new URL('index.html', folder), `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=${category}">
-  <title>${phase.title} | Journal</title>
+  <meta http-equiv="refresh" content="0; url=${target}">
+  <link rel="canonical" href="${target}">
+  <title>Journal | Tanam Sethi</title>
 </head>
-<body><a href="${category}">Open ${phase.title} in Journal</a></body>
+<body><a href="${target}">Open Journal</a></body>
 </html>
 `);
+}
+
+redirectOldPage('', '/journal/');
+for (const phase of phases) {
+  redirectOldPage(phase.slug, `/journal/#${phase.slug}`);
   for (const note of phase.notes) {
+    redirectOldPage(note.slug, `/journal/${note.slug}/`);
     const photo = photoMarkup(note);
     writePage(note.slug, note.title, [
       photo && `      ${photo}`,
