@@ -36,6 +36,12 @@ const phases: Phase[] = [
       slug: 'my-time-in-paris',
       title: 'My Time in Paris',
       body: 'Work in progress',
+      photo: {
+        file: 'my-time-in-paris.jpg',
+        alt: 'A warmly lit Paris building seen from a grassy slope at night',
+        width: 2048,
+        height: 1028,
+      },
     }],
   },
 ];
