@@ -4,7 +4,7 @@ interface Note {
   slug: string;
   title: string;
   body: string;
-  photo: { file: string; alt: string; width: number; height: number };
+  photo?: { file: string; alt: string; width: number; height: number };
 }
 
 interface Phase {
@@ -29,7 +29,15 @@ const phases: Phase[] = [
       },
     }],
   },
-  { slug: 'phase-1', title: 'Phase 1', notes: [] },
+  {
+    slug: 'phase-1',
+    title: 'Phase 1',
+    notes: [{
+      slug: 'my-time-in-paris',
+      title: 'My Time in Paris',
+      body: 'Work in progress',
+    }],
+  },
 ];
 
 function escapeHtml(text: string): string {
@@ -51,6 +59,7 @@ function writePage(slug: string, title: string, content: string): void {
 }
 
 function photoMarkup(note: Note, decorative = false): string {
+  if (!note.photo) return '';
   const { file, alt, width, height } = note.photo;
   if (!existsSync(new URL(`../assets/${file}`, output))) return '';
   return `<img class="journal-photo" src="/assets/${file}" width="${width}" height="${height}" alt="${decorative ? '' : escapeHtml(alt)}">`;
